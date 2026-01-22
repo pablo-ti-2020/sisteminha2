@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Super Site de Testes Cypress</title>
+  <style>
+    body { font-family: Arial; margin: 0; background: #f0f0f0; }
+    .navbar { background: #333; color: white; padding: 10px; display: flex; flex-wrap: wrap; }
+    .navbar button {
+      background: #555; color: white; border: none; padding: 10px;
+      margin: 5px; cursor: pointer; border-radius: 5px;
+    }
+    .navbar button:hover { background: #777; }
+    .tela { display: none; padding: 20px; }
+    .ativo { display: block; }
+    input, select { margin: 5px; padding: 5px; }
+    .resultado, .lista { background: white; padding: 10px; margin-top: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <button onclick="mostrar('form1')">Cadastro Cliente</button>
+    <button onclick="mostrar('form2')">Feedback</button>
+    <button onclick="mostrar('form3')">Contato</button>
+    <button onclick="mostrar('form4')">Reserva</button>
+    <button onclick="mostrar('form5')">Sugestões</button>
+    <button onclick="mostrar('calc1')">Soma</button>
+    <button onclick="mostrar('calc2')">Média</button>
+    <button onclick="mostrar('calc3')">IMC</button>
+    <button onclick="mostrar('calc4')">Desconto</button>
+    <button onclick="mostrar('calc5')">Estatística</button>
+  </div>
+
+  <!-- FORMULÁRIOS COM LISTA -->
+  <div id="form1" class="tela ativo">
+    <h2>Cadastro de Cliente</h2>
+    <input id="nome1" placeholder="Nome">
+    <input id="email1" placeholder="Email">
+    <button onclick="salvar(1)">Salvar</button>
+    <div class="lista" id="lista1"></div>
+  </div>
+
+  <div id="form2" class="tela">
+    <h2>Feedback</h2>
+    <input id="nome2" placeholder="Nome">
+    <select id="nota2">
+      <option>Bom</option><option>Médio</option><option>Ruim</option>
+    </select>
+    <button onclick="salvar(2)">Enviar</button>
+    <div class="lista" id="lista2"></div>
+  </div>
+
+  <div id="form3" class="tela">
+    <h2>Contato</h2>
+    <input id="nome3" placeholder="Nome">
+    <input id="mensagem3" placeholder="Mensagem">
+    <button onclick="salvar(3)">Enviar</button>
+    <div class="lista" id="lista3"></div>
+  </div>
+
+  <div id="form4" class="tela">
+    <h2>Reserva de Sala</h2>
+    <input id="nome4" placeholder="Nome">
+    <input id="data4" type="date">
+    <button onclick="salvar(4)">Reservar</button>
+    <div class="lista" id="lista4"></div>
+  </div>
+
+  <div id="form5" class="tela">
+    <h2>Sugestões</h2>
+    <input id="nome5" placeholder="Nome">
+    <input id="sugestao5" placeholder="Sugestão">
+    <button onclick="salvar(5)">Salvar</button>
+    <div class="lista" id="lista5"></div>
+  </div>
+
+  <!-- FORMULÁRIOS DE CÁLCULOS -->
+  <div id="calc1" class="tela">
+    <h2>Soma de Dois Números</h2>
+    <input id="n1" type="number">
+    <input id="n2" type="number">
+    <button onclick="soma()">Calcular</button>
+    <div class="resultado" id="res1"></div>
+  </div>
+
+  <div id="calc2" class="tela">
+    <h2>Média de Três Notas</h2>
+    <input id="m1" type="number">
+    <input id="m2" type="number">
+    <input id="m3" type="number">
+    <button onclick="media()">Calcular</button>
+    <div class="resultado" id="res2"></div>
+  </div>
+
+  <div id="calc3" class="tela">
+    <h2>Calculadora de IMC</h2>
+    <input id="peso" type="number" placeholder="Peso (kg)">
+    <input id="altura" type="number" placeholder="Altura (m)">
+    <button onclick="imc()">Calcular</button>
+    <div class="resultado" id="res3"></div>
+  </div>
+
+  <div id="calc4" class="tela">
+    <h2>Cálculo de Desconto</h2>
+    <input id="preco" type="number" placeholder="Preço">
+    <input id="desconto" type="number" placeholder="% Desconto">
+    <button onclick="calcularDesconto()">Calcular</button>
+    <div class="resultado" id="res4"></div>
+  </div>
+
+  <div id="calc5" class="tela">
+    <h2>Estatística Simples</h2>
+    <input id="listaNum" placeholder="Ex: 5,10,15">
+    <button onclick="estatistica()">Analisar</button>
+    <div class="resultado" id="res5"></div>
+  </div>
+
+  <script>
+    function mostrar(id) {
+      document.querySelectorAll('.tela').forEach(el => el.classList.remove('ativo'));
+      document.getElementById(id).classList.add('ativo');
+    }
+
+    function salvar(n) {
+      let nome = document.getElementById(`nome${n}`).value;
+      let extra = document.getElementById(`email${n}`) || document.getElementById(`nota${n}`) || document.getElementById(`mensagem${n}`) || document.getElementById(`data${n}`) || document.getElementById(`sugestao${n}`);
+      let info = extra ? extra.value : '';
+      let div = document.getElementById(`lista${n}`);
+      div.innerHTML += `<p><b>${nome}</b> - ${info}</p>`;
+    }
+
+    function soma() {
+      let a = +document.getElementById('n1').value;
+      let b = +document.getElementById('n2').value;
+      document.getElementById('res1').innerText = `Resultado: ${a + b}`;
+    }
+
+    function media() {
+      let a = +document.getElementById('m1').value;
+      let b = +document.getElementById('m2').value;
+      let c = +document.getElementById('m3').value;
+      document.getElementById('res2').innerText = `Média: ${(a + b + c) / 3}`;
+    }
+
+    function imc() {
+      let peso = +document.getElementById('peso').value;
+      let altura = +document.getElementById('altura').value;
+      let imc = peso / (altura * altura);
+      document.getElementById('res3').innerText = `Seu IMC é: ${imc.toFixed(2)}`;
+    }
+
+    function calcularDesconto() {
+      let preco = +document.getElementById('preco').value;
+      let desc = +document.getElementById('desconto').value;
+      let final = preco - (preco * desc / 100);
+      document.getElementById('res4').innerText = `Preço com desconto: R$ ${final.toFixed(2)}`;
+    }
+
+    function estatistica() {
+      let valores = document.getElementById('listaNum').value.split(',').map(n => +n.trim());
+      let soma = valores.reduce((a, b) => a + b, 0);
+      let media = soma / valores.length;
+      let max = Math.max(...valores);
+      let min = Math.min(...valores);
+      document.getElementById('res5').innerText =
+        `Qtd: ${valores.length}, Soma: ${soma}, Média: ${media.toFixed(2)}, Máx: ${max}, Mín: ${min}`;
+    }
+  </script>
+</body>
+</html>
